@@ -1,5 +1,5 @@
 package org.example.realestateagentfinderandappointmentsystem.fileHandlers;
-
+import org.example.realestateagentfinderandappointmentsystem.models.User;
 import org.example.realestateagentfinderandappointmentsystem.models.Agent;
 
 import java.io.BufferedWriter;
@@ -9,6 +9,31 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 public class RegistrationHandler {
+
+    public boolean userRegistrationFileHandler(User user) {
+
+        String userId = user.getUserId();
+        String name = user.getName();
+        String contactNumber = user.getContactNumber();
+        String email = user.getEmail();
+        String password = user.getPassword();
+        LocalDate date = user.getDate();
+
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt");
+
+        boolean isAccountCreated = false;
+
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, true))){
+            String details = String.join("|", userId, name, email, password, contactNumber, date.toString());
+            bufferedWriter.write(details+"\n");
+            isAccountCreated = true;
+
+        } catch (IOException e) {
+            System.out.println("Error : "+e);
+        }
+        return isAccountCreated;
+    }
+
     public boolean agentRegistrationFileHandler(Agent agent) {
         String agentId = agent.getUserId();
         String name = agent.getName();
