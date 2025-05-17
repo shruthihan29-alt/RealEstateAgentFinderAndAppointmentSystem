@@ -1,0 +1,47 @@
+package org.example.realestateagentfinderandappointmentsystem.fileHandlers;
+
+import org.example.realestateagentfinderandappointmentsystem.models.Agent;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDate;
+
+public class RegistrationHandler {
+    public boolean agentRegistrationFileHandler(Agent agent) {
+        String agentId = agent.getUserId();
+        String name = agent.getName();
+        String email = agent.getEmail();
+        String contactNumber = agent.getContactNumber();
+        String licenseNumber = agent.getLicenseNumber();
+        String agency = agent.getAgency();
+        String location = agent.getLocation();
+        String propertiesSold = agent.getPropertiesSold();
+        String experience = agent.getExperience();
+        String bio = agent.getBio();
+        String reviewsCount = Double.toString(agent.getRating());
+        String[] languages = agent.getLanguages();
+        String[] specialties = agent.getSpecialization();
+        String password = agent.getPassword();
+        String image = agent.getAgentImage();
+        LocalDate date = agent.getDate();
+
+        String languagesList = String.join(",", languages);
+        String specializations = String.join(",", specialties);
+
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
+
+        boolean isAccountCreated = false;
+
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, true))){
+            String details = String.join("|", agentId, name, email, password, licenseNumber, agency, location, propertiesSold, experience, bio, reviewsCount, contactNumber, languagesList, specializations, image, date.toString(), "Offline");
+            bufferedWriter.write(details+"\n");
+            isAccountCreated = true;
+
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+        return isAccountCreated;
+    }
+}
