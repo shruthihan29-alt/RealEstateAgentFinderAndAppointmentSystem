@@ -19,7 +19,7 @@ public class RegistrationHandler {
         String password = user.getPassword();
         LocalDate date = user.getDate();
 
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\users.txt");
 
         boolean isAccountCreated = false;
 
@@ -55,7 +55,7 @@ public class RegistrationHandler {
         String languagesList = String.join(",", languages);
         String specializations = String.join(",", specialties);
 
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\agents.txt");
 
         boolean isAccountCreated = false;
 
