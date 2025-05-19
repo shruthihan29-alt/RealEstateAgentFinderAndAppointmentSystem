@@ -57,7 +57,7 @@ public class AgentSignupServlet extends HttpServlet {
             fileExtension =".jpg";
         }
         String filename = agent.getUserId()+fileExtension;
-        String uploadPath = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\main\\webapp\\images\\agents";
+        String uploadPath = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\main\\webapp\\images\\agents";
         file.write(uploadPath+File.separator+filename);
         agent.setAgentImage(filename);
 

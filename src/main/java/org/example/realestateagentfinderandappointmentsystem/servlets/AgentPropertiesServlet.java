@@ -54,7 +54,7 @@ public class AgentPropertiesServlet extends HttpServlet {
                 fileExtension =".jpg";
             }
             String filename = property.getPropertyTitle()+fileExtension;
-            String uploadPath = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\main\\webapp\\images\\properties";
+            String uploadPath = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\main\\webapp\\images\\properties";
             file.write(uploadPath+ File.separator+filename);
 
             property.setPropertyImage(filename);

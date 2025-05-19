@@ -6,7 +6,7 @@ import java.util.HashMap;
 
 public class AdminDashboardFileHandler {
     public static HashMap<String, String> adminSession(String email, String password) {
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\admins.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\admins.txt");
         HashMap<String, String> adminDetails = new HashMap<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {

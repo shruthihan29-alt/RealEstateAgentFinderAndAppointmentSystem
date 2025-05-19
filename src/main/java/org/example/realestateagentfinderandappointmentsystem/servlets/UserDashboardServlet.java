@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import org.example.realestateagentfinderandappointmentsystem.fileHandlers.UserDashboardSessionHandler;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
@@ -27,7 +28,28 @@ public class UserDashboardServlet extends HttpServlet {
         String password = (String) session.getAttribute("password");
 
         HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
+        ArrayList<HashMap<String, String>> agentsList = UserDashboardSessionHandler.agentsList();
+
+        String searchAgent = request.getParameter("agentSearch");
+        String sortOption = request.getParameter("agentSort");
+
+        if (sortOption == null) {
+            sortOption = "default";
+        }
+
+        if (!sortOption.equals("default")) {
+            switch (sortOption) {
+                case "highest":
+                    agentsList = UserDashboardSessionHandler.agentsListInHighestRatingOrder();
+                    break;
+                case "lowest":
+                    agentsList = UserDashboardSessionHandler.agentsListInLowestRatingOrder();
+                    break;
+            }
+        }
+
         request.setAttribute("user", user);
+        request.setAttribute("agents", agentsList);
     }
 }
 

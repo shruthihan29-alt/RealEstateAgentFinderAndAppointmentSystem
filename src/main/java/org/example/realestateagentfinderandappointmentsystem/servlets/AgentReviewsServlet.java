@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-@WebServlet(name = "AgentReviewsServlet", urlPatterns = "/agent-reviews")
+@WebServlet(name = "AgentReviews", urlPatterns = "/agent-reviews")
 public class AgentReviewsServlet extends HttpServlet {
 
     @Override
