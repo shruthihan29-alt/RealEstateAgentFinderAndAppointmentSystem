@@ -26,5 +26,45 @@ public class AdminDashboardFileHandler {
         }
         return adminDetails;
     }
+
+    public static boolean remove(String id) {
+        String path = "";
+        boolean isRemoved = false;
+        if (id.startsWith("USR")) {
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt";
+        } else if (id.startsWith("AG")) {
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt";
+        } else if (id.startsWith("APP")) {
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\appointments.txt";
+        }
+        File file = new File(path);
+        ArrayList<String> restOfLines = new ArrayList<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(("\\|"));
+                if (parts[0].equals(id)) {
+                    isRemoved = true;
+                    continue;
+                }
+                String restOfLine = String.join("|", parts);
+                restOfLines.add(restOfLine);
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
+            for (String line : restOfLines) {
+                writer.write(line);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        return isRemoved;
+    }
 }
 
