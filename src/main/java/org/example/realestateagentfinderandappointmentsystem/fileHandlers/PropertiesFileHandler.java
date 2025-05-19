@@ -28,7 +28,7 @@ public class PropertiesFileHandler {
 
         String amenities = String.join("," , amenitiesList);
 
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\properties.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\properties.txt");
 
         try (BufferedWriter writer =  new BufferedWriter(new FileWriter(file, true))) {
             String details = String.join("|", title, type, addedBy, price, status, address, city, province, bedroomCount, bathroomCount, size, builtYear, amenities, image);
@@ -46,7 +46,7 @@ public class PropertiesFileHandler {
     public static boolean deleteProperty(String name) {
         boolean isDeleted = false;
         ArrayList<String> updatedLines = new ArrayList<>();
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\properties.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\properties.txt");
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
@@ -78,7 +78,7 @@ public class PropertiesFileHandler {
     public static ArrayList<HashMap<String, String>> getPropertiesListForAgent(String agentName) {
         ArrayList<HashMap<String, String>> propertiesDetails = new ArrayList<>();
 
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\properties.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\properties.txt");
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
@@ -114,7 +114,7 @@ public class PropertiesFileHandler {
     public static ArrayList<HashMap<String, String>> getPropertiesList() {
         ArrayList<HashMap<String, String>> propertiesDetails = new ArrayList<>();
 
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\properties.txt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\properties.txt");
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
