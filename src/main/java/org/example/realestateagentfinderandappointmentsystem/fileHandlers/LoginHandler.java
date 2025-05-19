@@ -9,6 +9,8 @@ public class LoginHandler {
         String path = "";
         if (role.equals("agent")) {
             path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\agents.txt";
+        } else if (role.equals("user")){
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\users.txt";
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
