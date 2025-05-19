@@ -31,11 +31,11 @@ public class AdminDashboardFileHandler {
         String path = "";
         boolean isRemoved = false;
         if (id.startsWith("USR")) {
-            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt";
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\users.txt";
         } else if (id.startsWith("AG")) {
-            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt";
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\agents.txt";
         } else if (id.startsWith("APP")) {
-            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\appointments.txt";
+            path = "D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\appointments.txt";
         }
         File file = new File(path);
         ArrayList<String> restOfLines = new ArrayList<>();

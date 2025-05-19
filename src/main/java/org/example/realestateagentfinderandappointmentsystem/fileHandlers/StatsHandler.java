@@ -21,15 +21,15 @@ public class StatsHandler {
     }
 
     public static int getUsersCount() {
-        return StatsCounter("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\users.txt");
+        return StatsCounter("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\users.txt");
     }
 
     public static int getAgentsCount() {
-        return StatsCounter("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt");
+        return StatsCounter("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\agents.txt");
     }
 
     public static int getAppointmentsCount() {
-        return StatsCounter("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\appointments.txt");
+        return StatsCounter("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\appointments.txt");
     }
 
     public static int StatsCounter(String path) {
@@ -48,7 +48,7 @@ public class StatsHandler {
     }
     public static int getActiveAgentsCount() {
         int activeCount = 0;
-        try (BufferedReader br = new BufferedReader(new FileReader("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealStateAgentFinderSystem\\src\\app-data\\agents.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\agents.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts =  line.split("\\|");
