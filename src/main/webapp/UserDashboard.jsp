@@ -145,21 +145,6 @@
             unicode-bidi: bidi-override;
         }
 
-        .search-container {
-            position: relative;
-        }
-
-        .search-container .form-control {
-            padding-left: 40px;
-        }
-
-        .search-container i {
-            position: absolute;
-            left: 15px;
-            top: 12px;
-            color: #6c757d;
-        }
-
         .agent-specialties {
             display: flex;
             flex-wrap: wrap;
@@ -188,6 +173,10 @@
             max-width: 200px;
             margin: 0 auto;
         }
+
+        .sort-container {
+            width: 200px;
+        }
     </style>
 </head>
 <body>
@@ -208,8 +197,8 @@
 
                     <ul class="nav flex-column mb-4">
                         <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/Dashboard.jsp') ? 'active' : ''}"
-                               href="${pageContext.request.contextPath}/UserDashboard.jsp">
+                            <a class="nav-link ${pageContext.request.requestURI.endsWith('user-dashboard') ? 'active' : ''}"
+                               href="${pageContext.request.contextPath}/user-dashboard">
                                 <i class="bi bi-speedometer2 me-2"></i>Dashboard
                             </a>
                         </li>
@@ -226,12 +215,6 @@
                                 <i class="bi bi-house-heart me-2"></i>Properties
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/UserSettings.jsp') ? 'active' : ''}"
-                               href="${pageContext.request.contextPath}/user-settings">
-                                <i class="bi bi-gear me-2"></i>Settings
-                            </a>
-                        </li>
                     </ul>
                 </div>
 
@@ -244,32 +227,20 @@
         </div>
 
         <div class="col-md-9">
-            <div class="dashboard-card p-4 mb-4">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="search-container">
-                            <i class="bi bi-search"></i>
-                            <input type="text" class="form-control" placeholder="Search Agents..." id="agentSearch" name="agentSearch">
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <select class="form-select" id="agentSort" name="agentSort">
-                            <option selected>Sort by: Default</option>
-                            <option>Highest Rating</option>
-                            <option>Lowest Rating</option>
-                            <option>Most Experience</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-
             <!-- Agents Section -->
             <div class="dashboard-card p-4 mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h4 class="mb-0">
                         <i class="bi bi-people text-primary me-2"></i>Available Agents
                     </h4>
+                    <form action="${pageContext.request.contextPath}/user-dashboard" method="get" id="agentFilterForm" class="sort-container">
+                        <select class="form-select" id="agentSort" name="agentSort" onchange="this.form.submit()">
+                            <option value="default" ${param.agentSort == 'default' ? 'selected' : ''}>Sort by: Default</option>
+                            <option value="highest" ${param.agentSort == 'highest' ? 'selected' : ''}>Highest Rating</option>
+                            <option value="lowest" ${param.agentSort == 'lowest' ? 'selected' : ''}>Lowest Rating</option>
+                            <option value="mostExp" ${param.agentSort == 'mostExp' ? 'selected' : ''}>Most Experience</option>
+                        </select>
+                    </form>
                 </div>
 
                 <div class="row" id="agentsContainer">

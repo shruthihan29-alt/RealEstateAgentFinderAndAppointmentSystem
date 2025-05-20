@@ -9,7 +9,9 @@ import org.example.realestateagentfinderandappointmentsystem.fileHandlers.LoginH
 import java.io.*;
 
 @WebServlet(name="UserLogin", urlPatterns = "/user-login")
-public class UserLoginServlet extends HttpServlet {
+public class
+
+UserLoginServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
