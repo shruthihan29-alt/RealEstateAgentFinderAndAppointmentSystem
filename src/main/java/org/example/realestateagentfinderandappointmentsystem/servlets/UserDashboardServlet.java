@@ -67,13 +67,32 @@ public class UserDashboardServlet extends HttpServlet {
             } else {
                 modalMessage = "Failed to Create Appointment ❌";
             }
-        }
 
+        } else if (action.equals("addReview")) {
+            String title = request.getParameter("title");
+            String content = request.getParameter("content");
+            String reviewForAgent = request.getParameter("agentName");
+            String transactionType = request.getParameter("transactionType");
+            int starsCount = Integer.parseInt(request.getParameter("rating"));
+            LocalDate date = LocalDate.now();
+
+            Review review = new Review(title, content, userName, reviewForAgent, transactionType, date, starsCount);
+
+            boolean isReviewCreated = ReviewsFileHandler.addReview(review);
+
+            if (isReviewCreated) {
+                AgentDashboardFileHandler.agentRatingUpdater(reviewForAgent);
+                modalMessage = "Review Added to " + reviewForAgent + " Successfully ✅";
+            } else {
+                modalMessage = "Failed to add Review ❌";
+            }
+        }
         request.setAttribute("modalMessage", modalMessage);
         reloadSession(request);
         request.getRequestDispatcher("/UserDashboard.jsp").forward(request, response);
-
     }
+
+
 
     protected void reloadSession(HttpServletRequest request) {
         HttpSession session = request.getSession();
