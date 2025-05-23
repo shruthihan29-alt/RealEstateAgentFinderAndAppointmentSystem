@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
+import org.example.realestateagentfinderandappointmentsystem.fileHandlers.AgentRegistrationFileHandler;
 import org.example.realestateagentfinderandappointmentsystem.fileHandlers.RegistrationHandler;
 import org.example.realestateagentfinderandappointmentsystem.models.Agent;
 
@@ -61,8 +62,8 @@ public class AgentSignupServlet extends HttpServlet {
         file.write(uploadPath+File.separator+filename);
         agent.setAgentImage(filename);
 
-        RegistrationHandler reg = new RegistrationHandler();
-        boolean isAccCreated = reg.agentRegistrationFileHandler(agent);
+        AgentRegistrationFileHandler reg = new AgentRegistrationFileHandler();
+        boolean isAccCreated = reg.agentRegistration(agent);
 
         if (isAccCreated) {
             request.setAttribute("success", "Account Created Successfully. Please Login !!");

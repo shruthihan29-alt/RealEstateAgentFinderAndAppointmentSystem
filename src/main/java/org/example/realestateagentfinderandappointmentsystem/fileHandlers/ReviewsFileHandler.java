@@ -36,7 +36,7 @@ public class ReviewsFileHandler {
 
     public static ArrayList<HashMap<String, String>> getAgentReviewsList(String agentName) {
         ArrayList<HashMap<String, String>> reviewsList = new ArrayList<>();
-        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\reviews.txtt");
+        File file = new File("D:\\Lab Submissions\\Y1S2\\OOP Projects\\RealEstateAgentFinderAndAppointmentSystem\\src\\app-data\\reviews.txt");
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;

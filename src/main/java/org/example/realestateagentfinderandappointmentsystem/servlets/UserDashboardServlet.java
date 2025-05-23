@@ -92,8 +92,6 @@ public class UserDashboardServlet extends HttpServlet {
         request.getRequestDispatcher("/UserDashboard.jsp").forward(request, response);
     }
 
-
-
     protected void reloadSession(HttpServletRequest request) {
         HttpSession session = request.getSession();
         String email = (String) session.getAttribute("email");
@@ -102,7 +100,6 @@ public class UserDashboardServlet extends HttpServlet {
         HashMap<String, String> user = UserDashboardSessionHandler.userSession(email, password);
         ArrayList<HashMap<String, String>> agentsList = UserDashboardSessionHandler.agentsList();
 
-        String searchAgent = request.getParameter("agentSearch");
         String sortOption = request.getParameter("agentSort");
 
         if (sortOption == null) {

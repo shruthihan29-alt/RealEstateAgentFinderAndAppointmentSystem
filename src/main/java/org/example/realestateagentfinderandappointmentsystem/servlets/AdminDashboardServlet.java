@@ -5,6 +5,7 @@ import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import org.example.realestateagentfinderandappointmentsystem.fileHandlers.AdminDashboardFileHandler;
+import org.example.realestateagentfinderandappointmentsystem.fileHandlers.AgentRegistrationFileHandler;
 import org.example.realestateagentfinderandappointmentsystem.fileHandlers.RegistrationHandler;
 import org.example.realestateagentfinderandappointmentsystem.fileHandlers.StatsHandler;
 import org.example.realestateagentfinderandappointmentsystem.models.Admin;
@@ -90,8 +91,8 @@ public class AdminDashboardServlet extends HttpServlet {
             file.write(uploadPath+ File.separator+filename);
             agent.setAgentImage(filename);
 
-            RegistrationHandler reg = new RegistrationHandler();
-            boolean isAccCreated = reg.agentRegistrationFileHandler(agent);
+            AgentRegistrationFileHandler reg = new AgentRegistrationFileHandler();
+            boolean isAccCreated = reg.agentRegistration(agent);
 
             if (isAccCreated) {
                 request.setAttribute("modalMessage", "Account Created Successfully ✅");

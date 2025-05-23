@@ -269,11 +269,6 @@
           <span class="badge bg-success ms-auto">${count.propertiesCount}</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="${pageContext.request.contextPath}/agent-settings">
-          <i class="bi bi-gear"></i>Settings
-        </a>
-      </li>
     </ul>
   </div>
 
